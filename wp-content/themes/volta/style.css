@@ -1,0 +1,193 @@
+/*
+Theme Name: Volta
+Author: Clara
+Description: Tema de bloques (FSE) para Volta, tienda ficticia de bicicletas eléctricas. Proyecto de portfolio: theme.json, plantillas, patrones PHP con fotos e iconos, estilos de bloque propios.
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.0
+Version: 2.3.1
+License: GPLv2 or later
+Text Domain: volta
+*/
+
+/* Los estilos globales viven en theme.json. Aquí solo lo que theme.json no cubre. */
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* Cabecera */
+.volta-header {
+	position: sticky; top: 0; z-index: 50;
+	background: var(--wp--preset--color--base);
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.volta-logo { display: inline-flex; color: var(--wp--preset--color--brand); }
+.volta-logo .icon { width: 28px; height: 28px; }
+
+/* Iconos (Lucide, inline SVG) */
+.icon { width: 1.25em; height: 1.25em; vertical-align: -0.2em; flex-shrink: 0; }
+.volta-icon-box {
+	display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 10px;
+	background: var(--wp--preset--color--brand-soft); color: var(--wp--preset--color--brand);
+}
+.volta-icon-box .icon { width: 24px; height: 24px; }
+
+/* Etiqueta pequeña sobre los titulares */
+.volta-kicker {
+	font-size: .8rem !important; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+	color: var(--wp--preset--color--brand);
+}
+
+/* Fotos */
+.volta-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.volta-photo--hero img { aspect-ratio: 4 / 3.4; }
+.volta-photo--wide img { aspect-ratio: 16 / 9; }
+.volta-photo-placeholder {
+	display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 10px;
+	background: var(--wp--preset--color--surface); color: #B9B4A8;
+}
+.volta-photo-placeholder .icon { width: 64px; height: 64px; stroke-width: 1.25; }
+
+/* Franja de ventajas */
+.volta-trust { border-block: 1px solid var(--wp--preset--color--line); }
+.volta-trust p { display: flex; align-items: center; gap: .6rem; margin: 0; font-weight: 600; font-size: .95rem; }
+.volta-trust .icon { color: var(--wp--preset--color--brand); }
+
+/* Tarjetas */
+.volta-card {
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 12px;
+	transition: border-color .2s, box-shadow .2s;
+}
+.volta-card:hover { border-color: #CFCABE; box-shadow: 0 8px 24px -12px rgb(22 25 29 / .18); }
+.volta-card .volta-photo img { border-radius: 8px; aspect-ratio: 4 / 3; }
+
+/* Lista de especificaciones con iconos */
+.volta-specs-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; color: var(--wp--preset--color--muted); }
+.volta-specs-list li { display: flex; align-items: center; gap: .5rem; }
+
+/* Botón secundario (estilo de bloque registrado en functions.php) */
+.wp-block-button.is-style-volta-outline .wp-block-button__link {
+	background: transparent; color: var(--wp--preset--color--ink);
+	border: 1px solid var(--wp--preset--color--ink);
+}
+.wp-block-button.is-style-volta-outline .wp-block-button__link:hover {
+	background: var(--wp--preset--color--ink); color: var(--wp--preset--color--base);
+}
+
+/* Avatares del equipo: iniciales, sin fotos de stock de personas */
+.volta-avatar {
+	width: 88px; height: 88px; margin-inline: auto !important; border-radius: 50%;
+	display: grid; place-items: center; font-family: var(--wp--preset--font-family--display);
+	font-size: 1.6rem; font-weight: 700;
+	background: var(--wp--preset--color--brand-soft); color: var(--wp--preset--color--brand);
+}
+
+/* Datos de contacto */
+.volta-contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.volta-contact-item p { margin: 0; }
+
+/* Ficha de modelo */
+.volta-specs { border-block: 1px solid var(--wp--preset--color--line); padding-block: 1rem; }
+.volta-specs p { margin: 0; }
+.volta-price { color: var(--wp--preset--color--brand); }
+
+/* Cabecera en móvil: el botón se oculta y queda el menú */
+@media (max-width: 600px) {
+	.volta-header-cta { display: none; }
+}
+
+/* ===== Versión 2.1: más carácter sin efectos ===== */
+
+/* Botón amarillo para fondos oscuros */
+.wp-block-button.is-style-volta-accent .wp-block-button__link { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--brand-dark); }
+.wp-block-button.is-style-volta-accent .wp-block-button__link:hover { background: #fff; }
+.has-brand-dark-background-color .is-style-volta-outline .wp-block-button__link { color: #fff; border-color: rgb(255 255 255 / .6); }
+.has-brand-dark-background-color .is-style-volta-outline .wp-block-button__link:hover { background: #fff; color: var(--wp--preset--color--brand-dark); }
+
+/* Foto con bloque de color desplazado detrás (recurso gráfico de la marca) */
+.volta-photo--offset { position: relative; isolation: isolate; margin: 0 1.25rem 1.25rem 0; }
+.volta-photo--offset::before {
+	content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; z-index: -1;
+	border-radius: 20px; background: var(--wp--preset--color--accent);
+}
+.volta-photo img, .volta-photo-placeholder { border-radius: 20px; }
+
+/* Subrayado de marca en una palabra del titular */
+.volta-mark { background: linear-gradient(transparent 62%, var(--wp--preset--color--accent) 62%, var(--wp--preset--color--accent) 92%, transparent 92%); padding-inline: .05em; }
+.has-brand-dark-background-color .volta-mark { background: none; color: var(--wp--preset--color--accent); }
+
+/* Kicker en fondos oscuros */
+.has-brand-dark-background-color .volta-kicker, .volta-footer .volta-kicker { color: var(--wp--preset--color--accent); }
+
+/* Cifras */
+.volta-stat { font-family: var(--wp--preset--font-family--display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: var(--wp--preset--color--accent); margin: 0; }
+
+/* Franja de ventajas en amarillo */
+.volta-trust.has-accent-background-color { border: 0; }
+.volta-trust.has-accent-background-color .icon { color: var(--wp--preset--color--brand-dark); }
+
+/* Tarjetas */
+.volta-card { border-radius: 24px; }
+.volta-card .volta-photo img { border-radius: 16px; }
+.volta-card:hover { transform: translateY(-4px); }
+.volta-card { transition: transform .25s, border-color .2s, box-shadow .2s; }
+.volta-tag { display: inline-block; padding: .2rem .7rem; border-radius: 999px; font-size: .75rem !important; font-weight: 700; background: var(--wp--preset--color--accent); color: var(--wp--preset--color--brand-dark); }
+.volta-icon-box { border-radius: 14px; }
+
+/* ===== Versión 2.2: un punto más de personalidad ===== */
+
+/* Pegatina giratoria sobre la foto del héroe */
+.volta-sticker {
+	position: absolute; z-index: 2; top: -1.5rem; left: -1.5rem; width: 128px; height: 128px;
+	display: grid; place-items: center; text-align: center; border-radius: 50%;
+	background: var(--wp--preset--color--accent); color: var(--wp--preset--color--brand-dark);
+	font-family: var(--wp--preset--font-family--display); font-weight: 700; line-height: 1.05; font-size: 1rem;
+	transform: rotate(-12deg); box-shadow: 0 10px 30px -10px rgb(0 0 0 / .45);
+}
+.volta-sticker strong { display: block; font-size: 2rem; }
+@media (prefers-reduced-motion: no-preference) {
+	.volta-sticker { animation: volta-wobble 6s ease-in-out infinite; }
+	@keyframes volta-wobble { 50% { transform: rotate(-4deg) scale(1.04); } }
+}
+
+/* Valoración bajo los botones del héroe */
+.volta-proof { display: flex; align-items: center; gap: .75rem; font-size: .95rem; color: #C9D8D1; }
+.volta-proof .volta-stars { color: var(--wp--preset--color--accent); letter-spacing: .1em; }
+
+/* Logo en círculo amarillo */
+.volta-logo { width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--wp--preset--color--accent); color: var(--wp--preset--color--brand-dark); }
+.volta-logo .icon { width: 22px; height: 22px; }
+
+/* Pasos "Cómo funciona" */
+.volta-step-n {
+	font-family: var(--wp--preset--font-family--display); font-weight: 700; font-size: 4.5rem; line-height: 1; margin: 0;
+	color: transparent; -webkit-text-stroke: 2px var(--wp--preset--color--brand);
+}
+.volta-step { border-top: 3px solid var(--wp--preset--color--ink); padding-top: 1.25rem; }
+
+/* Zoom suave de la foto al pasar por la tarjeta */
+.volta-card .volta-photo { overflow: hidden; border-radius: 16px; }
+.volta-card .volta-photo img { transition: transform .5s; }
+.volta-card:hover .volta-photo img { transform: scale(1.05); }
+
+/* Pie */
+.volta-footer a { color: #fff; text-decoration: none; }
+.volta-footer a:hover { color: var(--wp--preset--color--accent); }
+.volta-wordmark { font-family: var(--wp--preset--font-family--display); font-weight: 700; letter-spacing: -.05em; line-height: .8; font-size: clamp(5rem, 18vw, 15rem); color: var(--wp--preset--color--accent); margin: 0; }
+
+/* ===== Versión 2.3: fondo amarillo claro y casos ===== */
+.volta-header { background: var(--wp--preset--color--cream); }
+.volta-card, .volta-form { background: var(--wp--preset--color--base); }
+
+/* Casos de clientes */
+.volta-case .volta-photo img { aspect-ratio: 3 / 2; }
+.volta-case__city { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem !important; font-weight: 600; color: var(--wp--preset--color--muted); }
+.volta-case__result { font-family: var(--wp--preset--font-family--display); font-weight: 700; font-size: 1.6rem !important; color: var(--wp--preset--color--brand); margin: 0; }
+
+/* Tarjetas de blog y listados: toda la tarjeta es clicable (enlace "estirado" desde el título) */
+.wp-block-post-template .volta-card { position: relative; cursor: pointer; }
+.wp-block-post-template .volta-card .wp-block-post-title a { text-decoration: none; }
+.wp-block-post-template .volta-card .wp-block-post-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.wp-block-post-template .volta-card .wp-block-post-terms { position: relative; z-index: 1; }
+.wp-block-post-template .volta-card:hover .wp-block-post-title a { color: var(--wp--preset--color--brand); }

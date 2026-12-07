@@ -1,0 +1,41 @@
+/*
+Theme Name:   Horno Roca (child de GeneratePress)
+Description:  Tema hijo para Horno Roca, panadería ficticia. Muestra el trabajo típico de agencia sobre un tema base: hooks y filtros del tema padre, Customizer, shortcodes, plantilla de página propia y estilos de marca.
+Author:       Clara
+Template:     generatepress
+Version:      1.0.0
+Requires PHP: 8.0
+License:      GPLv2 or later
+Text Domain:  horno-roca
+*/
+
+/* GeneratePress carga este archivo automáticamente después del CSS del padre.
+   Aquí van los tokens de marca; los componentes están en assets/horno.css. */
+
+:root {
+	--horno-flour: #FBF6EE;
+	--horno-crust: #B4622B;
+	--horno-dark: #2B1A10;
+	--horno-sage: #7C8B5B;
+	--horno-radius: 18px;
+	--horno-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body {
+	background: var(--horno-flour);
+	color: var(--horno-dark);
+}
+
+h1, h2, h3, .main-title {
+	font-family: var(--horno-serif);
+	letter-spacing: -0.01em;
+}
+
+a { color: var(--horno-crust); }
+a:hover { color: var(--horno-dark); }
+
+button, .button, input[type="submit"], .wp-block-button__link {
+	background: var(--horno-crust) !important;
+	color: #fff !important;
+	border-radius: 999px !important;
+}

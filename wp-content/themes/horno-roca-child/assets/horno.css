@@ -1,0 +1,67 @@
+/* ===== Cabecera ===== */
+.site-header { background: var(--horno-flour); border-bottom: 1px solid rgb(43 26 16 / .08); }
+.main-title a { color: var(--horno-dark); font-weight: 700; }
+.main-navigation, .main-navigation ul ul { background: transparent; }
+.main-navigation .main-nav ul li a { color: var(--horno-dark); font-weight: 600; }
+.main-navigation .main-nav ul li[class*="current-menu-"] > a,
+.main-navigation .main-nav ul li a:hover { color: var(--horno-crust); }
+
+.horno-call .icon { width: 16px; height: 16px; }
+.horno-call {
+	display: inline-flex; align-items: center; gap: .4rem; margin-left: 1rem;
+	padding: .5rem 1rem; border-radius: 999px; font-weight: 700; font-size: .9rem;
+	background: var(--horno-dark); color: var(--horno-flour) !important; text-decoration: none;
+}
+.horno-call:hover { background: var(--horno-crust); }
+@media (max-width: 768px) { .horno-call span { display: none; } }
+
+/* ===== Aviso bajo la cabecera ===== */
+.horno-notice {
+	background: var(--horno-sage); color: #fff; text-align: center;
+	font-size: .9rem; font-weight: 600; padding: .65rem 1rem;
+}
+.horno-notice a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Héroe de la plantilla Landing ===== */
+.horno-hero {
+	position: relative; overflow: hidden; color: #fff;
+	padding: clamp(4.5rem, 12vw, 9rem) 1.5rem;
+	background: var(--horno-dark);
+}
+.horno-hero.has-photo {
+	/* Foto elegida en el Customizer con capa oscura para que el texto se lea bien */
+	background: linear-gradient(rgb(20 12 6 / .55), rgb(20 12 6 / .55)), var(--horno-hero-img) center / cover no-repeat;
+}
+.horno-hero__inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; text-align: center; }
+.horno-hero__title { color: inherit; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05; margin: 1.25rem 0; }
+.horno-hero__lead { font-size: clamp(1.05rem, 2vw, 1.3rem); opacity: .85; margin-bottom: 2rem; }
+.horno-hero__actions { display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.horno-hero .button { padding: .9rem 1.8rem; font-weight: 700; }
+.horno-link { color: var(--horno-flour) !important; font-weight: 600; text-underline-offset: 4px; }
+
+/* ===== Estado abierto / cerrado ===== */
+.horno-status {
+	display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .9rem; border-radius: 999px;
+	font-size: .85rem; font-weight: 700; background: rgb(0 0 0 / .35);
+}
+.horno-status__dot { width: 9px; height: 9px; border-radius: 50%; background: #E5484D; }
+.horno-status.is-open .horno-status__dot { background: #46D369; box-shadow: 0 0 0 0 rgb(70 211 105 / .7); animation: horno-pulse 2s infinite; }
+@keyframes horno-pulse { 70% { box-shadow: 0 0 0 10px rgb(70 211 105 / 0); } 100% { box-shadow: 0 0 0 0 rgb(70 211 105 / 0); } }
+
+/* ===== Horario ===== */
+.horno-hours { width: 100%; max-width: 420px; border-collapse: collapse; border: 0; }
+.horno-hours th, .horno-hours td { border: 0; border-bottom: 1px dashed rgb(43 26 16 / .2); padding: .7rem .25rem; text-align: left; }
+.horno-hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.horno-hours .is-today { color: var(--horno-crust); font-weight: 700; }
+.horno-hours .is-today th::after { content: " · hoy"; font-weight: 400; font-size: .85em; }
+
+/* ===== Contenido de la landing ===== */
+.horno-landing .inside-article { background: transparent; padding-top: 4rem; }
+.horno-landing .wp-block-columns .wp-block-column { background: #fff; border-radius: var(--horno-radius); padding: 1rem 1rem 1.5rem; }
+.horno-landing .wp-block-columns .wp-block-image img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; width: 100%; }
+.horno-landing .wp-block-columns h3,
+.horno-landing .wp-block-columns p { padding-inline: .5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+}

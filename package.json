@@ -1,0 +1,10 @@
+{
+	"name": "wordpress-portfolio",
+	"private": true,
+	"description": "Ver las webs en local con WordPress Playground antes de subir nada.",
+	"scripts": {
+		"volta": "npx @wp-playground/cli@latest server --port=9400 --login --mount-dir ./wp-content/themes/volta /wordpress/wp-content/themes/volta --mount-dir ./wp-content/plugins/volta-catalog /wordpress/wp-content/plugins/volta-catalog --mount-dir ./wp-content/plugins/volta-leads /wordpress/wp-content/plugins/volta-leads --blueprint=./blueprint-local-volta.json",
+		"horno": "npx @wp-playground/cli@latest server --port=9401 --login --mount-dir ./wp-content/themes/horno-roca-child /wordpress/wp-content/themes/horno-roca-child --blueprint=./blueprint-local-horno.json",
+		"volta:sin-fotos": "npx @wp-playground/cli@latest server --port=9400 --login --mount-dir ./wp-content/themes/volta /wordpress/wp-content/themes/volta --mount-dir ./wp-content/plugins/volta-catalog /wordpress/wp-content/plugins/volta-catalog --mount-dir ./wp-content/plugins/volta-leads /wordpress/wp-content/plugins/volta-leads --blueprint=./blueprint-local-volta-sin-fotos.json"
+	}
+}

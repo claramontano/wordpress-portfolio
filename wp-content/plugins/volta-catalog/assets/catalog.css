@@ -1,0 +1,50 @@
+.volta-catalog { --brand: #1E5B48; --brand-dark: #143E31; --ink: #16191D; --muted: #5E6670; --line: #E3E0D8; --surface: #F4F2ED; }
+
+.volta-catalog__toolbar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.volta-catalog__filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.volta-catalog__filter {
+	font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+	padding: .55rem 1rem; border-radius: 999px; color: var(--ink); background: #fff;
+	border: 1px solid var(--line); transition: background .15s, color .15s, border-color .15s;
+}
+.volta-catalog .volta-catalog__filter {
+	/* Anula los estilos genéricos de botón del tema para que el texto quede centrado */
+	display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+	height: auto; min-height: 0; margin: 0; padding: .55rem 1.1rem; line-height: 1.2;
+}
+.volta-catalog__filter:hover { border-color: var(--ink); }
+.volta-catalog__filter[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.volta-catalog__n { opacity: .55; font-weight: 400; }
+.volta-catalog__sort select {
+	font: inherit; font-size: .9rem; color: var(--ink); background: #fff; cursor: pointer;
+	border: 1px solid var(--line); border-radius: 8px; padding: .55rem 2rem .55rem .9rem;
+}
+.volta-catalog__status { color: var(--muted); font-size: .875rem; margin: 1.25rem 0 1rem; }
+
+.volta-catalog__grid {
+	display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+	transition: opacity .2s;
+}
+.volta-catalog.is-loading .volta-catalog__grid { opacity: .45; pointer-events: none; }
+.volta-catalog__empty { color: var(--muted); }
+
+.volta-model-card__link {
+	display: flex; flex-direction: column; height: 100%; text-decoration: none !important; color: inherit !important;
+	background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+	transition: border-color .2s, box-shadow .2s;
+}
+.volta-model-card__link:hover,
+.volta-model-card__link:focus-visible { border-color: #CFCABE; box-shadow: 0 8px 24px -12px rgb(22 25 29 / .2); }
+.volta-model-card__media { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--surface); color: #B9B4A8; }
+.volta-model-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.volta-model-card__link:hover img { transform: scale(1.03); }
+.volta-model-card__badge {
+	position: absolute; top: .75rem; left: .75rem; padding: .25rem .6rem; border-radius: 6px;
+	background: #FFC94A; color: #0F2F26; font-size: .75rem; font-weight: 700; border-radius: 999px;
+}
+.volta-model-card__body { padding: 1.25rem; display: grid; gap: .35rem; flex: 1; }
+.volta-model-card__type { margin: 0; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--brand); }
+.volta-model-card__title { margin: 0; font-size: 1.3rem; }
+.volta-model-card__specs { list-style: none; padding: 0; margin: 0; display: flex; gap: .75rem; color: var(--muted); font-size: .9rem; }
+.volta-model-card__specs li + li::before { content: "·"; margin-right: .75rem; }
+.volta-model-card__price { margin: .5rem 0 0; font-size: 1.25rem; font-weight: 700; color: var(--brand); }

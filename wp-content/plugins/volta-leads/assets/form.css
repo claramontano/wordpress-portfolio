@@ -1,0 +1,41 @@
+.volta-form {
+	--brand: #1E5B48; --ink: #16191D; --muted: #5E6670; --line: #E3E0D8;
+	display: grid; gap: 1rem; margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem);
+	background: #fff; border: 1px solid var(--line); border-radius: 20px;
+}
+.volta-form__row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.volta-form__field { display: grid; gap: .35rem; font-size: .875rem; font-weight: 600; color: var(--ink); }
+.volta-form input[type="text"],
+.volta-form input[type="email"],
+.volta-form input[type="tel"] {
+	width: 100%; box-sizing: border-box; padding: .75rem .9rem; font: inherit; font-weight: 400; font-size: 1rem;
+	color: var(--ink); background: #fff; border: 1px solid #CFCABE; border-radius: 8px;
+	transition: border-color .15s, box-shadow .15s;
+}
+.volta-form input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgb(30 91 72 / .15); }
+.volta-form input:user-invalid { border-color: #C0392B; }
+
+.volta-form__models { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.volta-form__models legend { font-size: .875rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; }
+.volta-form__chip input { position: absolute; opacity: 0; pointer-events: none; }
+.volta-form__chip span {
+	display: inline-block; padding: .5rem .9rem; border-radius: 999px; cursor: pointer; font-size: .95rem;
+	border: 1px solid #CFCABE; color: var(--ink); transition: all .15s;
+}
+.volta-form__chip input:checked + span { background: #E4EEE9; border-color: var(--brand); color: var(--brand); font-weight: 600; }
+.volta-form__chip input:focus-visible + span { box-shadow: 0 0 0 3px rgb(30 91 72 / .25); }
+
+.volta-form__submit { width: 100%; cursor: pointer; border: 0; position: relative; }
+.volta-form__submit.is-loading { color: transparent !important; }
+.volta-form__submit.is-loading::after {
+	content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px;
+	border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: volta-spin .7s linear infinite;
+}
+@keyframes volta-spin { to { transform: rotate(360deg); } }
+
+.volta-form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.volta-form__live:empty { display: none; }
+.volta-form__live, .volta-form__notice { margin: 0; padding: .8rem 1rem; border-radius: 8px; font-weight: 600; }
+.volta-form .is-success { background: #E4EEE9; color: var(--brand); }
+.volta-form .is-error { background: #FBEAEA; color: #A12B1F; }
+.volta-form__legal { margin: 0; font-size: .8rem; color: var(--muted); }

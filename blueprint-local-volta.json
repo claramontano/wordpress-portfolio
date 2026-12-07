@@ -1,0 +1,38 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Volta en local (usa las carpetas de tu ordenador)",
+		"author": "Clara"
+	},
+	"landingPage": "/",
+	"login": true,
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Volta",
+				"blogdescription": "Bicicletas eléctricas diseñadas en Madrid",
+				"timezone_string": "Europe/Madrid"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "volta"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "volta-catalog/volta-catalog.php"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "volta-leads/volta-leads.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; \\VoltaCatalog\\Demo_CLI::run( true );"
+		}
+	]
+}

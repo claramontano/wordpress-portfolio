@@ -1,0 +1,61 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"volta/spec","args":{"key":"volta_type"}}}},"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.2em","fontWeight":"600"}},"textColor":"brand","fontSize":"small"} -->
+<p class="has-brand-color has-text-color has-small-font-size" style="font-weight:600;letter-spacing:0.2em;text-transform:uppercase"></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-title {"level":1,"fontSize":"huge"} /-->
+
+<!-- wp:post-excerpt {"textColor":"muted","fontSize":"large"} /-->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"volta/spec","args":{"key":"volta_price"}}}},"className":"volta-price","style":{"typography":{"fontSize":"3rem","fontWeight":"700"}},"fontFamily":"display"} -->
+<p class="volta-price has-display-font-family" style="font-size:2.5rem;font-weight:700"></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"isStackedOnMobile":false,"className":"volta-specs"} -->
+<div class="wp-block-columns is-not-stacked-on-mobile volta-specs"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p class="has-muted-color has-text-color has-small-font-size">Autonomía</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"volta/spec","args":{"key":"volta_range"}}}},"fontSize":"large"} -->
+<p class="has-large-font-size"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p class="has-muted-color has-text-color has-small-font-size">Peso</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"volta/spec","args":{"key":"volta_weight"}}}},"fontSize":"large"} -->
+<p class="has-large-font-size"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p class="has-muted-color has-text-color has-small-font-size">Garantía</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"large"} -->
+<p class="has-large-font-size">2 años</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:pattern {"slug":"volta/model-actions"} /--></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%"><!-- wp:post-featured-image {"aspectRatio":"4/3","style":{"border":{"radius":"28px"}}} /-->
+
+<!-- wp:post-content {"layout":{"type":"constrained"}} /--></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

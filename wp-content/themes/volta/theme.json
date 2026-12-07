@@ -1,0 +1,296 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Blanco",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "cream",
+					"name": "Amarillo claro",
+					"color": "#FFF8E5"
+				},
+				{
+					"slug": "surface",
+					"name": "Amarillo suave",
+					"color": "#FBEBC0"
+				},
+				{
+					"slug": "line",
+					"name": "Línea",
+					"color": "#EADFC4"
+				},
+				{
+					"slug": "ink",
+					"name": "Texto",
+					"color": "#15201C"
+				},
+				{
+					"slug": "muted",
+					"name": "Texto secundario",
+					"color": "#5B6661"
+				},
+				{
+					"slug": "brand",
+					"name": "Verde Volta",
+					"color": "#1E5B48"
+				},
+				{
+					"slug": "brand-dark",
+					"name": "Verde noche",
+					"color": "#0F2F26"
+				},
+				{
+					"slug": "brand-soft",
+					"name": "Verde claro",
+					"color": "#E2EDE7"
+				},
+				{
+					"slug": "accent",
+					"name": "Amarillo sol",
+					"color": "#FFC94A"
+				}
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Space Grotesk",
+					"fontFamily": "\"Space Grotesk\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Space Grotesk",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"src": [
+								"file:./assets/fonts/space-grotesk-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Space Grotesk",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"src": [
+								"file:./assets/fonts/space-grotesk-latin-700-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Inter",
+					"fontFamily": "Inter, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"src": [
+								"file:./assets/fonts/inter-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"src": [
+								"file:./assets/fonts/inter-latin-600-normal.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Pequeño",
+					"size": "0.875rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Medio",
+					"size": "1.0625rem"
+				},
+				{
+					"slug": "large",
+					"name": "Grande",
+					"size": "1.25rem",
+					"fluid": {
+						"min": "1.125rem",
+						"max": "1.25rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Muy grande",
+					"size": "2.6rem",
+					"fluid": {
+						"min": "1.9rem",
+						"max": "2.6rem"
+					}
+				},
+				{
+					"slug": "huge",
+					"name": "Enorme",
+					"size": "4.5rem",
+					"fluid": {
+						"min": "2.6rem",
+						"max": "4.5rem"
+					}
+				}
+			]
+		},
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vh",
+				"vw"
+			],
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"name": "XS",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "S",
+					"size": "1rem"
+				},
+				{
+					"slug": "40",
+					"name": "M",
+					"size": "1.5rem"
+				},
+				{
+					"slug": "50",
+					"name": "L",
+					"size": "clamp(2rem, 4vw, 3rem)"
+				},
+				{
+					"slug": "60",
+					"name": "XL",
+					"size": "clamp(3rem, 7vw, 5rem)"
+				},
+				{
+					"slug": "70",
+					"name": "XXL",
+					"size": "clamp(4rem, 10vw, 7rem)"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--cream)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"lineHeight": "1.65"
+		},
+		"spacing": {
+			"blockGap": "1.25rem",
+			"padding": {
+				"left": "clamp(1rem, 4vw, 2.5rem)",
+				"right": "clamp(1rem, 4vw, 2.5rem)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "700",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--brand)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--brand-dark)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--brand)",
+					"text": "var(--wp--preset--color--base)"
+				},
+				"typography": {
+					"fontWeight": "700",
+					"fontSize": "1rem"
+				},
+				"border": {
+					"radius": "999px"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.9rem",
+						"bottom": "0.9rem",
+						"left": "1.75rem",
+						"right": "1.75rem"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--brand-dark)"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/navigation": {
+				"typography": {
+					"fontSize": "0.95rem",
+					"fontWeight": "600"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "700",
+					"fontSize": "1.5rem",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"core/image": {
+				"border": {
+					"radius": "20px"
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Cabecera",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Pie",
+			"area": "footer"
+		}
+	]
+}
