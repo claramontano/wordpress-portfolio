@@ -13,6 +13,12 @@ $volta_models = array(
 	array( 'model-cargo', 'Volta Cargo', '2.890 €', __( 'Para la compra o los peques', 'volta' ), array( '100 km', '28 kg' ) ),
 );
 $volta_archive = post_type_exists( 'volta_model' ) ? get_post_type_archive_link( 'volta_model' ) : home_url( '/modelos/' );
+
+/** URL de la ficha del modelo (o del catálogo si todavía no existe). */
+$volta_model_url = function ( string $name ) use ( $volta_archive ): string {
+	$post = post_type_exists( 'volta_model' ) ? get_page_by_path( sanitize_title( $name ), OBJECT, 'volta_model' ) : null;
+	return $post ? (string) get_permalink( $post ) : (string) $volta_archive;
+};
 ?>
 <!-- wp:group {"anchor":"modelos","align":"full","backgroundColor":"surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div id="modelos" class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"align":"wide","layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"bottom","flexWrap":"wrap"}} -->
@@ -45,8 +51,8 @@ $volta_archive = post_type_exists( 'volta_model' ) ? get_post_type_archive_link(
 <!-- /wp:paragraph -->
 <?php endif; ?>
 
-<!-- wp:heading {"level":3,"fontSize":"large"} -->
-<h3 class="wp-block-heading has-large-font-size"><?php echo esc_html( $volta_model[1] ); ?></h3>
+<!-- wp:heading {"level":3,"className":"volta-card__title","fontSize":"large"} -->
+<h3 class="wp-block-heading volta-card__title has-large-font-size"><a href="<?php echo esc_url( $volta_model_url( $volta_model[1] ) ); ?>"><?php echo esc_html( $volta_model[1] ); ?></a></h3>
 <!-- /wp:heading -->
 
 <!-- wp:html -->
